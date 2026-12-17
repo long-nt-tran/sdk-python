@@ -1,0 +1,1 @@
+**Experimental**: A worker can register one Nexus service handler decorated with `@nexusrpc.handler.service_handler(dynamic=True)`. It handles requests for service names that have no registered service handler. It can define named operations and one dynamic operation. Named services take precedence, and an unknown operation in a named service does not reach the dynamic service.
