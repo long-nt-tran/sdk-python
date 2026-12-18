@@ -3001,7 +3001,7 @@ wheels = [
 [[package]]
 name = "nexus-rpc"
 version = "1.6.0"
-source = { git = "https://github.com/long-nt-tran/nexus-rpc-sdk-python?branch=dynamic-svc-handler#4b82c74582005f525878f3d957eea9a8a4dde97e" }
+source = { git = "https://github.com/long-nt-tran/nexus-rpc-sdk-python?branch=dynamic-svc-handler#c2700784e3e7165803e9e8c288156d73e486e6c3" }
 dependencies = [
     { name = "typing-extensions" },
 ]
