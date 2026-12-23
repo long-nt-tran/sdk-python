@@ -279,3 +279,6 @@ package = false
 exclude-newer = "2 weeks"
 # Nexus and the SDK compatibility extras need newly published releases.
 exclude-newer-package = { nexus-rpc = false, temporalio-deepagents = false, temporalio-google-adk = false, temporalio-google-genai = false, temporalio-langgraph = false, temporalio-langsmith = false, temporalio-strands-agents = false }
+
+[tool.uv.sources]
+nexus-rpc = { git = "https://github.com/long-nt-tran/nexus-rpc-sdk-python", branch = "dynamic-svc-handler" }

@@ -1720,6 +1720,49 @@ https://github.com/temporalio/samples-python/tree/main/hello_nexus).
             return sync_result, wf_result
     ```
 
+#### Dynamic Nexus services
+
+⚠️ This API is experimental and unstable.
+
+A worker can register one dynamic service handler, decorated with `@nexusrpc.handler.service_handler(dynamic=True)`.
+It handles requests whose service name has no registered service handler. It can define named operations and one
+dynamic operation, as any other service handler can. Handlers see the requested names through
+`temporalio.nexus.info()`. A `@temporalio.nexus.temporal_operation(dynamic=True)` operation receives
+`temporalio.common.RawValue` input.
+
+```python
+@nexusrpc.handler.service_handler(dynamic=True)
+class DynamicServices:
+    @temporalio.nexus.temporal_operation
+    async def describe(self, client: temporalio.nexus.TemporalNexusClient, input: None) -> str:
+        return temporalio.nexus.info().service
+
+    @temporalio.nexus.temporal_operation(dynamic=True)
+    async def forward(
+        self, client: temporalio.nexus.TemporalNexusClient, input: temporalio.common.RawValue
+    ) -> temporalio.nexus.TemporalOperationResult[Any]:
+        info = temporalio.nexus.info()
+        if info.service not in KNOWN_SERVICES:
+            raise nexusrpc.HandlerError(
+                f"Unknown service {info.service!r}", type=nexusrpc.HandlerErrorType.NOT_FOUND
+            )
+        value = temporalio.nexus.client().data_converter.payload_converter.from_payload(
+            input.payload, dict
+        )
+        return await client.start_workflow(MyWorkflow.run, value, id=str(uuid.uuid4()))
+
+
+worker = Worker(
+    client,
+    task_queue="my-handler-task-queue",
+    workflows=[MyWorkflow],
+    nexus_service_handlers=[MyNexusServiceHandler(), DynamicServices()],
+)
+```
+
+A named service takes precedence. An unknown operation in a named service returns `NOT_FOUND` unless that service has
+its own dynamic operation. It does not reach the dynamic service.
+
 
 ### Plugins
 

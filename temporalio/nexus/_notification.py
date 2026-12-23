@@ -355,7 +355,8 @@ def create_completion_callback(
         raise ValueError(
             f"{_describe(operation)} is not an operation of a Nexus service. Use an "
             "operation of a class decorated with @nexusrpc.service or "
-            "@nexusrpc.handler.service_handler"
+            "@nexusrpc.handler.service_handler. For an operation of a dynamic service "
+            "handler, give the service and operation names"
         )
     definition = op.service.operation_definitions[op.name]
     _check_on_complete_operation(op.service, definition)

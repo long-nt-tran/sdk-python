@@ -534,6 +534,11 @@ class _NexusClient(NexusClient[NexusServiceType]):
             self.service_name = service
         elif service_defn := nexusrpc.get_service_definition(service):
             self.service_name = service_defn.name
+        elif nexusrpc.is_dynamic_service_handler(service):
+            raise ValueError(
+                "A dynamic Nexus service handler has no service name. "
+                "Pass the requested service name as a string."
+            )
         else:
             raise ValueError(
                 f"`service` may be a name (str), or a class decorated with either "

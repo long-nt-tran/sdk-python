@@ -1,0 +1,1 @@
+**Experimental**: Added support for a dynamic Nexus service handler, decorated with `@nexusrpc.handler.service_handler(dynamic=True)`. It handles requests for service names that have no registered service handler.

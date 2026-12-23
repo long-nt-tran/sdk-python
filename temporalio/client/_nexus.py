@@ -1106,6 +1106,11 @@ class _NexusClient(NexusClient[NexusServiceType]):  # pyright: ignore[reportUnus
             self._service_name = service
         elif service_defn := nexusrpc.get_service_definition(service):
             self._service_name = service_defn.name
+        elif nexusrpc.is_dynamic_service_handler(service):
+            raise ValueError(
+                "A dynamic Nexus service handler has no service name. "
+                "Pass the requested service name as a string."
+            )
         else:
             self._service_name = service.__name__
         self._endpoint = endpoint
